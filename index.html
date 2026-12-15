@@ -325,6 +325,42 @@ footer .quote{margin-top:0}
 /* the 7-tile class-VI gallery needs no fill hack any more: masonry
    columns pack the odd tile in with no empty cell and no ratio change */
 
+
+/* AI workflow — dual-track pipeline, click a step to expand */
+.wf{max-width:880px;margin:0 auto}
+.wf-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:640px){.wf-cols{grid-template-columns:1fr}}
+.wf-col{display:flex;flex-direction:column}
+.wf-arrow{align-self:center;color:var(--accent);font-weight:900;font-size:16px;line-height:1;padding:7px 0}
+.wf-node{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.wf-node>summary{list-style:none;cursor:pointer;padding:16px 18px;position:relative}
+.wf-node>summary::-webkit-details-marker{display:none}
+.wf-node>summary::after{content:"+";position:absolute;right:16px;top:14px;width:24px;height:24px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:15px;line-height:1}
+.wf-node[open]>summary::after{content:"−"}
+.wf-node>summary:hover{background:var(--panel2)}
+.wf-node h3{margin:0 34px 4px 0;font-size:16.5px;font-weight:900}
+.wf-node .wf-sub{margin:0 34px 0 0;color:var(--muted);font-size:13.5px}
+.wf-tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(251,191,36,.14);color:var(--amber);margin-left:8px;vertical-align:2px;white-space:nowrap}
+.wf-tag.teal{background:rgba(94,234,212,.12);color:var(--teal)}
+.wf-body{border-top:1px solid var(--line);padding:14px 18px 16px;color:var(--muted);font-size:14px}
+.wf-body p{margin:0 0 8px}.wf-body p:last-child{margin-bottom:0}
+.wf-body strong{color:var(--text)}
+.wf-body ul,.wf-body ol{margin:0;padding-left:20px}
+.wf-body li{margin:5px 0}
+.wf-merge{display:flex;flex-direction:column}
+.wf-node.gate{border-color:var(--accent);background:linear-gradient(180deg,rgba(205,234,69,.07),var(--panel))}
+.wf-node.pool{border-color:var(--line2);background:var(--panel2)}
+.wf-node.shop{border-color:rgba(251,191,36,.55)}
+.wf-weights{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 10px;font-size:11px;font-weight:800;color:var(--accent-ink)}
+.wf-weights span{display:grid;place-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.wf-weights .w1{flex:35;background:var(--accent)}
+.wf-weights .w2{flex:30;background:#a8c93a}
+.wf-weights .w3{flex:20;background:var(--teal)}
+.wf-weights .w4{flex:15;background:#3aa88f;color:#06231c}
+.wf-loop{margin-top:14px;border:1px dashed var(--line2);border-radius:12px;padding:13px 18px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg2)}
+.wf-loop b{color:var(--accent)}
+.wf-hint{font-size:13px;color:var(--faint);margin:0 0 16px}
+
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px;padding:11px 22px;border-radius:999px;transition:transform .3s;z-index:99}
 .toast.show{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
@@ -336,7 +372,7 @@ footer .quote{margin-top:0}
   <div class="topbar-in">
     <div class="brand">林新翔 <span>· PORTFOLIO</span></div>
     <nav class="topnav" id="topnav">
-      <a href="#ai-ability">AI 能力</a><a href="#case-wenlv-flagship">主打案例</a><a href="#case2">海外一级代理商实习</a><a href="#case-ugc">海外UGC视频</a><a href="#case3">AI 短片</a><a href="#case-mktvideo">营销视频</a><a href="#case-wenlv">文旅宣传</a><a href="#case4">运营全链路</a><a href="#case-brand">品牌 AI 运营</a><a href="#craft">基本功</a>
+      <a href="#ai-ability">AI 能力</a><a href="#case-wenlv-flagship">主打案例</a><a href="#ai-workflow">AI工作流</a><a href="#case2">海外一级代理商实习</a><a href="#case-ugc">海外UGC视频</a><a href="#case3">AI 短片</a><a href="#case-mktvideo">营销视频</a><a href="#case-wenlv">文旅宣传</a><a href="#case4">运营全链路</a><a href="#case-brand">品牌 AI 运营</a><a href="#craft">基本功</a>
     </nav>
   </div>
 </header>
@@ -654,6 +690,122 @@ footer .quote{margin-top:0}
         <div class="shot"><div class="n">07</div><div><b>补镜与后期</b><span>用 Muse 补生成补充镜头，人工进行后期剪辑拼接，完成声音合成与片名落版。</span></div></div>
       </div>
       <p style="margin:14px 0 0;font-size:13.5px;color:var(--accent);font-weight:700">爆款拆解 · 资产库一致性管理 · 逐镜生成与逐秒扫帧质检 · 声音资产统一</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ AI WORKFLOW · DUAL-TRACK PIPELINE ============ -->
+<section id="ai-workflow">
+  <div class="sec-head">
+    <div class="case-no">AI Workflow · Dual-Track Pipeline</div>
+    <h2>AI 工作流<span class="badge">双线流水线</span></h2>
+    <p>机器采集初筛，人看池子做判断，只有一道闸口。大盘线定方向，选题线捞弹药，两线并行，在选题池汇合；过证据分级后才进入拆解、镜像与生产，发布后复检，结果回流选题池。</p>
+  </div>
+
+  <div class="wf">
+    <p class="wf-hint">点每一步展开说明。</p>
+    <div class="wf-cols">
+      <div class="wf-col">
+        <details class="wf-node">
+          <summary><h3>大盘线（定方向）</h3><p class="wf-sub">扫大盘：自动抓热榜趋势，看形态、规律与证据基准。</p></summary>
+          <div class="wf-body">
+            <p>持续扫正在涨的形态、模板与话题，提炼钩子、节奏、植入手法等规律，判断哪类内容值得跟、哪类已经过峰。</p>
+            <p>产出不是具体选题，而是<strong>方向和标尺</strong>：后面给选题分级时，拿什么标准量，先由大盘线定。</p>
+          </div>
+        </details>
+        <div class="wf-arrow" aria-hidden="true">↓</div>
+        <details class="wf-node">
+          <summary><h3>趋势判断</h3><p class="wf-sub">什么在涨，什么过峰；给分级提供标尺。</p></summary>
+          <div class="wf-body">
+            <ul>
+              <li><strong>在涨：</strong>话题或模板近期还在上升，多账号在翻拍。</li>
+              <li><strong>过峰：</strong>热度已回落的梗和句式降级，不再当新选题跟。</li>
+              <li>判断结果直接用作证据分级的权重依据，不凭感觉选题。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="wf-col">
+        <details class="wf-node">
+          <summary><h3>选题线（捞弹药）</h3><p class="wf-sub">扫选题：评论痛点、具体爆款、热点事件、题材延展。</p></summary>
+          <div class="wf-body">
+            <p>从四个来源捞候选：评论里的真实痛点、具体爆款视频、近期热点事件、已有题材库的延展。</p>
+            <p><strong>内容电商 · 评论区痛点挖掘：</strong>去同类产品带货视频评论区挖买家的真实质疑与顾虑——真假、价格、售后等购买障碍，整理成可用的冲突与台词素材。</p>
+          </div>
+        </details>
+        <div class="wf-arrow" aria-hidden="true">↓</div>
+        <details class="wf-node">
+          <summary><h3>拆选题（参考）</h3><p class="wf-sub">只作信息，不作闸口。点开看五问。</p></summary>
+          <div class="wf-body">
+            <p>每个候选先拆五问，拆完只作信息参考，不在这里淘汰选题：</p>
+            <ol>
+              <li><strong>讲了个什么事</strong>——一句话说清这个选题的内容。</li>
+              <li><strong>观众为什么感兴趣</strong>——反差、好奇、共鸣，兴趣理由本身是什么。</li>
+              <li><strong>观众最想看到、等到的那一刻</strong>——留人靠哪一拍兑现。</li>
+              <li><strong>别人为此怎么做的</strong>——已有视频的钩子、结构与节奏。</li>
+              <li><strong>还能变成哪些新视频</strong>——同一理由可延展的方向，复检后回流选题池。</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="wf-merge">
+      <div class="wf-arrow" aria-hidden="true">↓&ensp;两线汇合&ensp;↓</div>
+      <details class="wf-node pool">
+        <summary><h3>选题池（人可见 · 可补充）</h3><p class="wf-sub">选题、来源、拆选题要点、状态，加人工补充栏。</p></summary>
+        <div class="wf-body">
+          <p>扫到的选题全部进池，人能直接看到。人看池子做判断：<strong>补角度、补细节、否决、提前</strong>。</p>
+          <p>机器负责采集和初筛，取舍由人定。</p>
+        </div>
+      </details>
+      <div class="wf-arrow" aria-hidden="true">↓</div>
+      <details class="wf-node gate">
+        <summary><h3>唯一闸口 · 证据分级</h3><p class="wf-sub">上升趋势 35% · 近期热点 30% · 翻拍量 20% · 低粉跑出 15%</p></summary>
+        <div class="wf-body">
+          <div class="wf-weights" aria-hidden="true"><span class="w1">趋势 35%</span><span class="w2">热点 30%</span><span class="w3">翻拍 20%</span><span class="w4">低粉 15%</span></div>
+          <ul>
+            <li><strong>上升趋势 35%、近期热点 30%</strong>权重最高：先看还在不在涨、热度近不近。</li>
+            <li><strong>翻拍量 20%：</strong>多个账号同款在跑，说明模板可跟拍。</li>
+            <li><strong>低粉跑出 15%：</strong>小账号跑出高数据是加分项，不是排除标准。</li>
+            <li><strong>A 级优先做，B 级观察，C 级淘汰。</strong>全流程只有这一道闸口。</li>
+          </ul>
+        </div>
+      </details>
+      <div class="wf-arrow" aria-hidden="true">↓</div>
+      <details class="wf-node">
+        <summary><h3>源头拆解与镜像<span class="wf-tag">内容电商 · 植入设计</span></h3><p class="wf-sub">标准脚本表逐镜拆解，只镜像结构与机关。</p></summary>
+        <div class="wf-body">
+          <p>标准脚本表：大盘结论 → 拆选题 → 人为拆片与镜像 → 左右镜像逐镜表。硬指标实测（时间码、台词、机位、语速），软方向以人为拆片解读为基础；镜像的是结构、节拍与机关，台词与细节按自家语境改写。</p>
+          <p><strong>植入设计：</strong>产品进哪一拍、怎么进不硬广；评论区挖到的痛点变成剧情里的冲突与台词，先回应购买障碍，再出现产品。</p>
+        </div>
+      </details>
+      <div class="wf-arrow" aria-hidden="true">↓</div>
+      <details class="wf-node">
+        <summary><h3>AI 生产</h3><p class="wf-sub">脚本、分镜、生图、视频生成；prompt 库，多变体测数据。</p></summary>
+        <div class="wf-body">
+          <p>按脚本表逐镜生成，提示词按固定规范编写，减少重复生成。同一选题出多变体，用数据测哪一版留得住人。</p>
+          <p>生成后逐镜质检，不达标的镜头修复或重生成，再剪辑成片。</p>
+        </div>
+      </details>
+      <div class="wf-arrow" aria-hidden="true">↓</div>
+      <details class="wf-node shop">
+        <summary><h3>承接转化<span class="wf-tag">内容电商</span></h3><p class="wf-sub">视频不挂车 · 主页橱窗 → 私信 → 私域成交</p></summary>
+        <div class="wf-body">
+          <p>视频只做引流，不挂车。流量进主页后由橱窗承接，私信里确认款式与细节，再进私域成交。</p>
+          <p>主页、橱窗、私信话术提前备好，视频跑出流量时承接不掉链子。</p>
+        </div>
+      </details>
+      <div class="wf-arrow" aria-hidden="true">↓</div>
+      <details class="wf-node">
+        <summary><h3>复检与沉淀</h3><p class="wf-sub">发布后 24–72 小时复检评论与数据，跑出的题材进题材库。</p></summary>
+        <div class="wf-body">
+          <p>发布后 24–72 小时看评论与数据：哪一拍留人、哪一拍掉人，痛点有没有被回应。</p>
+          <p>跑出的题材进题材库，规律更新回大盘线；没跑出的记录原因，不重复试错。</p>
+        </div>
+      </details>
+      <div class="wf-loop"><b>回流：</b>复检结果 + 拆选题第五问的延展 → 回到选题池，进入下一轮。</div>
     </div>
   </div>
 </section>
@@ -1146,7 +1298,7 @@ footer .quote{margin-top:0}
   items.forEach(function(it){it.addEventListener('click',function(){items.forEach(function(x){x.classList.remove('on')});it.classList.add('on')})});
   // nav active on scroll — 仪征大码头 / 林掌柜 / GEO / 《到了，说一声》同属「主打案例」一个入口
   var links=document.querySelectorAll('#topnav a');
-  var secs=['ai-ability','case-wenlv-flagship','case-linzhanggui','case-geo','case-film','case2','case-ugc','case3','case-mktvideo','case-wenlv','case4','case-brand','craft'].map(function(id){return document.getElementById(id)});
+  var secs=['ai-ability','case-wenlv-flagship','case-linzhanggui','case-geo','case-film','ai-workflow','case2','case-ugc','case3','case-mktvideo','case-wenlv','case4','case-brand','craft'].map(function(id){return document.getElementById(id)});
   function linkFor(id){var target=(id==='case-linzhanggui'||id==='case-geo'||id==='case-film')?'case-wenlv-flagship':id;for(var j=0;j<links.length;j++){if(links[j].getAttribute('href')==='#'+target)return links[j]}return null}
   function onScroll(){var y=window.scrollY+120,cur='ai-ability';secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s.id});links.forEach(function(a){a.classList.remove('active')});var a=linkFor(cur);if(a)a.classList.add('active')}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
